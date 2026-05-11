@@ -6,7 +6,7 @@ import random
 
 def player_move(board, position, c):
     """Handles player move if the position is valid."""
-    if board[position - 1] == " ":
+    if board[position - 1] == "":
         board[position - 1] = c
         return True
     return False
@@ -14,10 +14,9 @@ def player_move(board, position, c):
 
 def computer_move(board, c2):
     """Computer makes a random valid move."""
-    available_positions = [i for i, spot in enumerate(board) if spot == " "]
+    available_positions = [i for i, spot in enumerate(board) if spot == ""]
     if available_positions:
         move = random.choice(available_positions)
-        board[move] = c2
         return move  # ✅ return move for backend use
     return None
 
@@ -31,7 +30,7 @@ def check_winner(board):
     ]
 
     for condition in win_conditions:
-        if board[condition[0]] == board[condition[1]] == board[condition[2]] != " ":
+        if board[condition[0]] == board[condition[1]] == board[condition[2]] != "":
             return board[condition[0]]
 
     return None
@@ -39,7 +38,7 @@ def check_winner(board):
 
 def check_draw(board):
     """Checks if the game is a draw."""
-    return " " not in board
+    return "" not in board
 
 
 # ---------------------------

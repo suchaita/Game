@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify,render_template
 
 from logic.tic_tac_toe import get_ai_move as easy_move
 from logic.tic_med import get_ai_move as med_move
@@ -13,14 +13,14 @@ app = Flask(__name__)
 # ---------------------------
 @app.route("/")
 def home():
-    return "Backend is running"
+    return render_template("index.html") #“Show the webpage”
 
 
 # ---------------------------
 # AI MOVE ROUTE (EASY / MEDIUM / HARD)
 # ---------------------------
 @app.route("/ai-move/<level>", methods=["POST"])
-def ai_move(level):
+def ai_move(level): 
     data = request.json
 
     # 🔒 validation
@@ -49,7 +49,7 @@ def ai_move(level):
 # ---------------------------
 # MULTIPLAYER MOVE ROUTE
 # ---------------------------
-@app.route("/play-move", methods=["POST"])
+@app.route("/play-move", methods=["POST"]) #“/play-move” is the URL endpoint for this route. When a POST request is sent to this URL, the play() function will be executed.
 def play():
     data = request.json
 

@@ -11,13 +11,13 @@ def check_winner(board):
         [0,4,8],[2,4,6]
     ]
     for condition in win_conditions:
-        if board[condition[0]] == board[condition[1]] == board[condition[2]] != " ":
+        if board[condition[0]] == board[condition[1]] == board[condition[2]] != "":
             return board[condition[0]]
     return None
 
 
 def check_draw(board):
-    return " " not in board
+    return "" not in board
 
 
 # ---------------------------
@@ -37,19 +37,19 @@ def minimax(board, is_maximizing, ai_symbol, player_symbol):
     if is_maximizing:
         best_score = -float("inf")
         for i in range(9):
-            if board[i] == " ":
+            if board[i] == "":
                 board[i] = ai_symbol
                 score = minimax(board, False, ai_symbol, player_symbol)
-                board[i] = " "
+                board[i] = ""
                 best_score = max(score, best_score)
         return best_score
     else:
         best_score = float("inf")
         for i in range(9):
-            if board[i] == " ":
+            if board[i] == "":
                 board[i] = player_symbol
                 score = minimax(board, True, ai_symbol, player_symbol)
-                board[i] = " "
+                board[i] = ""
                 best_score = min(score, best_score)
         return best_score
 
@@ -63,19 +63,19 @@ def computer_move(board, ai_symbol, player_symbol):
     best_move = None
 
     for i in range(9):
-        if board[i] == " ":
+        if board[i] == "":
             board[i] = ai_symbol
             score = minimax(board, False, ai_symbol, player_symbol)
-            board[i] = " "
+            board[i] = ""
 
             if score > best_score:
                 best_score = score
                 best_move = i
 
     if best_move is not None:
-        board[best_move] = ai_symbol # needed for cui but for making app we can avoid
+       # board[best_move] = ai_symbol # needed for cui but for making app we can avoid
 
-    return best_move
+        return best_move
 
 
 # ---------------------------

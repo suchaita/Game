@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+   <div class="container">
+
+    <!-- LOGO -->
+    <div class="logo">
+        <span class="x-logo">X</span>
+        <span class="o-logo">O</span>
+    </div>
+
+    <!-- MAIN MENU -->
+    <div class="menu-card" id="main-menu">
+
+        <h3>PICK PLAYER 1'S MARK</h3>
+
+        <div class="symbol-picker">
+
+            <button class="symbol-btn active" id="x-btn"
+                onclick="chooseSymbol('X')">
+                X
+            </button>
+
+            <button class="symbol-btn"
+                id="o-btn"
+                onclick="chooseSymbol('O')">
+                O
+            </button>
+
+        </div>
+
+        <p>REMEMBER : X GOES FIRST</p>
+
+        <button class="yellow-btn"
+            onclick="showSinglePlayerModes()">
+            NEW GAME (VS AI)
+        </button>
+
+        <button class="blue-btn"
+            onclick="setMode('multi')">
+            NEW GAME (VS HUMAN)
+        </button>
+
+    </div>
+
+    <!-- AI MODES -->
+    <div id="single-player-modes" class="hidden mode-card">
+        <div class="mode-container">
+            <h3>PICK DIFFICULTY</h3>
+
+            <button onclick="setMode('easy')">EASY</button>
+
+            <button onclick="setMode('medium')">MEDIUM</button>
+
+            <button onclick="setMode('hard')">HARD</button>
+        </div>
+
+    </div>
+
+    <!-- GAME AREA -->
+    <div class="game-area hidden" id="game-area">
+
+        <!-- TOP BAR -->
+        <div class="top-bar">
+
+            <div class="turn-box" id="turn-indicator">
+                X TURN
+            </div>
+
+            <button id="restart">⟳</button>
+
+        </div>
+
+        <!-- BOARD -->
+        <div class="board" id="board">
+
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+
+        </div>
+
+        <!-- SCOREBOARD -->
+        <div class="score-board">
+
+            <div class="score x-score">
+                <p>X</p>
+                <span id="x-score">0</span>
+            </div>
+
+            <div class="score tie-score">
+                <p>TIES</p>
+                <span id="tie-score">0</span>
+            </div>
+
+            <div class="score o-score">
+                <p>O</p>
+                <span id="o-score">0</span>
+            </div>
+
+        </div>
+
+    </div>
+
+<!-- WINNER MODAL -->
+
+<div class="modal hidden" id="winner-modal">
+
+    <div class="modal-content">
+
+        <p id="winner-text">
+            
+        </p>
+
+        <h2 id="winner-player">
+            X IS THE WINNER!
+        </h2>
+
+        <div class="modal-buttons">
+
+            <button class="silver-btn"
+                onclick="resetGame(true)">
+                QUIT
+            </button>
+
+            <button class="yellow-btn"
+                onclick="nextRound()">
+                NEXT ROUND
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

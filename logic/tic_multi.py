@@ -4,7 +4,7 @@
 
 def player_move(board, position, symbol):
     """Apply move if valid (position: 0–8)"""
-    if board[position] == " ":
+    if board[position] == "":
         board[position] = symbol
         return True
     return False
@@ -18,13 +18,13 @@ def check_winner(board):
     ]
 
     for cond in win_conditions:
-        if board[cond[0]] == board[cond[1]] == board[cond[2]] != " ":
+        if board[cond[0]] == board[cond[1]] == board[cond[2]] != "":
             return board[cond[0]]
     return None
 
 
 def check_draw(board):
-    return " " not in board
+    return "" not in board
 
 
 # ---------------------------
@@ -36,7 +36,7 @@ def play_move(board, position, symbol):
     Apply one move and return game state
     """
 
-    # ❌ invalid move
+    #  invalid move
     if not player_move(board, position, symbol):
         return {
             "valid": False,
@@ -45,7 +45,7 @@ def play_move(board, position, symbol):
             "draw": False
         }
 
-    # ✅ valid move
+    #  valid move
     winner = check_winner(board)
     draw = check_draw(board)
 

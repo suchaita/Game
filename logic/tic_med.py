@@ -5,7 +5,7 @@ import random
 # ---------------------------
 
 def player_move(board, position, c):
-    if board[position - 1] == " ":
+    if board[position - 1] == "":
         board[position - 1] = c
         return True
     return False
@@ -22,24 +22,22 @@ def computer_move(board, ai_symbol, player_symbol):
     # 1. Try to win
     for condition in win_conditions:
         values = [board[i] for i in condition]
-        if values.count(ai_symbol) == 2 and values.count(" ") == 1:
-            move = condition[values.index(" ")]
-            board[move] = ai_symbol
+        if values.count(ai_symbol) == 2 and values.count("") == 1:
+            move = condition[values.index("")]
+            # board[move] = ai_symbol # already render function will update the board, we just need to return the move index
             return move
 
     # 2. Block player
     for condition in win_conditions:
         values = [board[i] for i in condition]
-        if values.count(player_symbol) == 2 and values.count(" ") == 1:
-            move = condition[values.index(" ")]
-            board[move] = ai_symbol
+        if values.count(player_symbol) == 2 and values.count("") == 1:
+            move = condition[values.index("")]
             return move
 
     # 3. Random move
-    available_positions = [i for i, spot in enumerate(board) if spot == " "]
+    available_positions = [i for i, spot in enumerate(board) if spot == ""]
     if available_positions:
         move = random.choice(available_positions)
-        board[move] = ai_symbol
         return move
 
     return None
@@ -52,13 +50,13 @@ def check_winner(board):
         [0,4,8],[2,4,6]
     ]
     for condition in win_conditions:
-        if board[condition[0]] == board[condition[1]] == board[condition[2]] != " ":
+        if board[condition[0]] == board[condition[1]] == board[condition[2]] != "":
             return board[condition[0]]
     return None
 
 
 def check_draw(board):
-    return " " not in board
+    return "" not in board
 
 
 # ---------------------------
